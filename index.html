@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Cotté (КОТТЕ) — меню кав’ярні в Чернівцях</title>
+<meta name="description" content="Концепт-сайт Cotté: меню, адреса та години роботи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EE; --ink:#1C1917; --muted:#6B655F; --line:#DFD9CE; --accent:#2C241E;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,40px); --header:65px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,.logo{font-family:var(--serif);font-weight:500;line-height:1.05}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{max-width:none;padding:0 var(--pad);height:calc(var(--header) - 1px);display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:600;text-decoration:none}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{text-decoration:none;font-size:14px;padding:12px 0}
+nav a:hover{text-decoration:underline}
+
+.hero{display:flex;flex-direction:column;text-align:center;min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));padding-top:16px;padding-bottom:24px}
+.kicker{font:italic 500 20px var(--serif);border-block:1px solid var(--line);padding:10px 0}
+.hero-main{margin:auto 0;padding:24px 0}
+h1{font-size:clamp(44px,12.5vw,96px);line-height:.98;text-wrap:balance}
+.hero p.lead{max-width:30em;margin:20px auto 0;color:var(--muted)}
+.hero .btn{margin-top:24px;min-width:240px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;column-gap:32px;border-block:1px solid var(--line);padding:12px 0;margin-top:28px;font-size:14px}
+.btn{display:inline-block;padding:15px 30px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);text-decoration:none;font-weight:500;font-size:15px;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--accent)}
+
+section+section{border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:end;padding-top:40px;padding-bottom:56px;border-top:1px solid var(--line)}
+.ph{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-10px;font:italic 500 20px var(--serif);color:var(--muted);text-align:center;padding:20px}
+figure:last-child .ph{aspect-ratio:1}
+figcaption{font-size:12px;color:var(--muted);margin-top:10px}
+.gallery+#menu{border-top:1px solid var(--line)}
+#menu,#contacts{padding-top:56px;padding-bottom:72px}
+h2{font-size:clamp(38px,8vw,54px);margin-bottom:24px}
+.tabs{position:sticky;top:var(--header);background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font:500 15px var(--sans);padding:16px 2px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+#panel{min-height:420px;list-style:none;transition:opacity .2s,transform .2s}
+#panel.out{opacity:0;transform:translateY(6px)}
+#panel li{padding:20px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:24px}
+.name{font:600 24px/1.2 var(--serif)}
+.price{white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.desc{color:var(--muted);font-size:14px;margin-top:4px;max-width:calc(100% - 80px)}
+.note{color:var(--muted);font-size:13px;margin-top:20px;padding-bottom:8px}
+
+address{font:500 30px/1.25 var(--serif);font-style:normal}
+dl{margin:28px 0;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}
+.actions{display:grid;gap:12px;text-align:center}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media(min-width:600px){.actions{grid-template-columns:1fr 1fr}.name{font-size:27px}}
+#menu{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script>if("IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Cotté</a>
+    <nav aria-label="Головна навігація"><a href="#menu">Меню</a><a href="#contacts">Контакти</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="kicker">Чернівці · Центральний район</div>
+    <div class="hero-main">
+      <h1>Кава в самому серці Чернівців</h1>
+      <p class="lead">Cotté («КОТТЕ») — місце, де можна спокійно випити кави, скуштувати десерт і нікуди не поспішати.</p>
+      <div class="meta"><span>★ 4.7, 998 відгуків у Google</span><span>Щодня до 23:00</span></div>
+      <a class="btn" href="#menu">Дивитися меню</a>
+    </div>
+  </section>
+
+  <div class="gallery wrap reveal">
+    <!-- Фото: замініть <div class="ph"> на <img class="ph" src="..." alt="..."> -->
+    <figure>
+      <div class="ph" role="img" aria-label="Місце для фото інтер’єру">Фото атмосфери</div>
+      <figcaption>Атмосфера закладу. Місце для фото</figcaption>
+    </figure>
+    <figure>
+      <div class="ph" role="img" aria-label="Місце для фото подачі кави">Фото кави</div>
+      <figcaption>Подача кави. Місце для фото</figcaption>
+    </figure>
+  </div>
+
+  <section id="menu" class="wrap reveal" aria-labelledby="menu-title">
+    <h2 id="menu-title">Меню</h2>
+    <div class="tabs" role="tablist" aria-label="Категорії меню"></div>
+    <ul id="panel" role="tabpanel" tabindex="0"></ul>
+    <noscript><p class="note">Щоб переглянути меню, увімкніть JavaScript.</p></noscript>
+    <p class="note">Концепт: позиції та ціни орієнтовні. Уточнюйте в закладі.</p>
+  </section>
+
+  <section id="contacts" class="wrap reveal" aria-labelledby="contacts-title">
+    <h2 id="contacts-title">Контакти та локація</h2>
+    <address>вул. Челюскінців, 1<br>(Раймунда Фрідріха Кайндля)<br>Чернівці, 58000</address>
+    <dl>
+      <div><dt>Години роботи</dt><dd>щодня до 23:00</dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:+380669737097">+380 66 973 7097</a></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn" href="tel:+380669737097">Зателефонувати</a>
+      <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Cott%C3%A9%2C%20%D0%B2%D1%83%D0%BB.%20%D0%A7%D0%B5%D0%BB%D1%8E%D1%81%D0%BA%D1%96%D0%BD%D1%86%D1%96%D0%B2%2C%201%2C%20%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B2%D1%86%D1%96">Прокласти маршрут</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <!-- Замініть href="#" на посилання vervesites -->
+  <div class="wrap"><span>© Cotté</span><a href="#">Concept by vervesites</a></div>
+</footer>
+
+<script>
+// МЕНЮ: редагуйте тут. Формат: ['Назва', 'Склад', ціна в грн]
+// УВАГА: позиції та ціни тестові, лише для концепту.
+const MENU = [
+  { category: 'Кава', items: [
+    ['Еспресо', 'арабіка, 30 мл', 55],
+    ['Американо', 'еспресо, окріп', 60],
+    ['Капучино', 'еспресо, молоко, молочна пінка', 80],
+    ['Флет вайт', 'подвійний еспресо, молоко', 95],
+    ['Раф ванільний', 'еспресо, вершки, ванільний цукор', 110]
+  ]},
+  { category: 'Напої', items: [
+    ['Какао', 'какао, молоко, маршмелоу', 85],
+    ['Матча лате', 'японська матча, молоко', 110],
+    ['Обліпиховий чай', 'обліпиха, апельсин, мед', 100],
+    ['Лимонад', 'лимон, м’ята, содова', 90]
+  ]},
+  { category: 'Десерти', items: [
+    ['Чізкейк', 'вершковий сир, пісочна основа, ягідний соус', 140],
+    ['Круасан', 'листкове тісто, вершкове масло', 75],
+    ['Тірамісу', 'маскарпоне, савоярді, еспресо', 150],
+    ['Медовик', 'медові коржі, сметанний крем', 120]
+  ]},
+  { category: 'Кухня', items: [
+    ['Сирники', 'домашній сир, сметана, ягоди', 165],
+    ['Омлет із зеленню', 'яйця, вершки, зелень, тост', 145],
+    ['Тост з авокадо', 'заквасковий хліб, авокадо, яйце пашот', 195],
+    ['Салат «Цезар»', 'курка, романо, пармезан, соус', 230],
+    ['Крем-суп грибний', 'печериці, вершки, грінки', 135]
+  ]}
+];
+
+const tabs = document.querySelector('.tabs');
+const panel = document.getElementById('panel');
+let timer;
+
+function render(i) {
+  panel.innerHTML = MENU[i].items.map(([name, desc, price]) => `
+    <li><div class="row"><span class="name">${name}</span><span class="price">${price} грн</span></div>
+    <p class="desc">${desc}</p></li>`).join('');
+  panel.setAttribute('aria-labelledby', 'tab-' + i);
+}
+
+function select(i) {
+  [...tabs.children].forEach((b, n) => {
+    b.setAttribute('aria-selected', n === i);
+    b.tabIndex = n === i ? 0 : -1;
+  });
+  panel.classList.add('out');
+  clearTimeout(timer);
+  timer = setTimeout(() => { render(i); panel.classList.remove('out'); }, 180);
+}
+
+MENU.forEach(({ category }, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.id = 'tab-' + i;
+  b.setAttribute('role', 'tab');
+  b.textContent = category;
+  b.setAttribute('aria-controls', 'panel');
+  b.setAttribute('aria-selected', i === 0);
+  b.tabIndex = i === 0 ? 0 : -1;
+  b.addEventListener('click', () => select(i));
+  tabs.append(b);
+});
+render(0);
+
+// Перемикання вкладок стрілками клавіатури
+tabs.addEventListener('keydown', e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  const next = ([...tabs.children].indexOf(document.activeElement) + step + MENU.length) % MENU.length;
+  tabs.children[next].focus();
+  select(next);
+});
+
+// Плавна поява секцій (без JS контент лишається видимим)
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -40px' });
+  document.querySelectorAll('.reveal').forEach(s => io.observe(s));
+} else {
+  document.querySelectorAll('.reveal').forEach(s => s.classList.add('in'));
+}
+</script>
+</body>
+</html>
